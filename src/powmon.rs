@@ -246,13 +246,13 @@ impl Chipsetup {
 }
 
 /**
-* Reads the die id and manufacturer idfrom the device
-*
-* @param dev The device handler to read from
-* @param address The address of the device
-*
-* @return Error if unable to read from the device or the die id or manufacturer id is invalid.
-*/
+ * Reads the die id and manufacturer idfrom the device
+ *
+ * @param dev The device handler to read from
+ * @param address The address of the device
+ *
+ * @return Error if unable to read from the device or the die id or manufacturer id is invalid.
+ */
 pub fn verify_hardware(bus: &mut Bus, address: u8) -> Result<(), Error> {
     let die = bus.read_u16(address, Register::DieId as u8)?;
     if DIE_ID != die {
