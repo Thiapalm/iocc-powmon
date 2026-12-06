@@ -37,7 +37,8 @@ Install `iocc` first. The script puts the plugin next to the `iocc` found in `PA
 The installer also merges the `powmon:` section of this repository's `config.yaml` into the shared
 `config.yaml` (`iocc config import`), keeping the sections that already exist (`powmon:` is part of
 the iocc template, so usually nothing changes). Use `iocc config import --force config.yaml` to
-replace an existing section with the defaults.
+replace an existing section with the defaults. The import requires iocc 1.3.0 or newer; on older
+versions the installer warns and the section has to be added by hand.
 
 ## Commands
 
@@ -129,7 +130,8 @@ iocc powmon watch --json
 
 Use `--direct` to open the device itself (the plugin receives no `IOCC_SOCKET`, even if the shell
 exports one) or `--broker`/`--via-tui` to require a running broker. The socket is
-`$XDG_RUNTIME_DIR/iocc.sock` unless the TUI was started with another `IOCC_SOCKET`.
+`$XDG_RUNTIME_DIR/iocc.sock` unless the TUI was started with another `IOCC_SOCKET`. Automatic
+detection and these flags require iocc 1.3.0 or newer.
 
 The native commands follow the same rule:
 
